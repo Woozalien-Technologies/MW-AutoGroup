@@ -1,0 +1,31 @@
+{
+	"name": "AutoGroup",
+	"author": [
+		"Sophia Dellenbaugh"
+	],
+    "url": "https://wooz.dev/MWX/AutoGroup",
+	"descriptionmsg": "Automatically add new users to a group",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.42.0"
+	},
+	"AutoloadNamespaces": {
+		"Woozalia\\MWX\\AutoGroup\\": "src/"
+	},
+	"config": {
+		"AutoGroupGroupsToAdd": {
+			"description": "List of groups to add new users to",
+			"value": []
+		}
+    },
+	"HookHandlers": {
+		"AutoGroupHooks": {
+			"class": "Woozalia\\MWX\\AutoGroup\\Hooks"
+		}
+	},
+    "Hooks": {
+        "LocalUserCreated": "AutoGroupHooks"
+    },
+	"manifest_version": 2
+}
